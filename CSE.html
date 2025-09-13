@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ABVGIET CSE Department Login</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Reset and base */
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #e3f2fd;
+        color: #222;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      header {
+        background: #0d47a1;
+        color: white;
+        text-align: center;
+        padding: 30px 20px 25px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        border-bottom-left-radius: 12px;
+        border-bottom-right-radius: 12px;
+      }
+
+      header img.logo {
+        width: 90px;
+        height: auto;
+        margin-bottom: 15px;
+        background: white;
+        padding: 10px;
+        border-radius: 10px;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+      }
+
+      header h1 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 2.25rem;
+        letter-spacing: 1px;
+      }
+
+      header h3 {
+        margin: 8px 0 0;
+        font-weight: 400;
+        font-size: 1.1rem;
+        letter-spacing: 0.5px;
+        color: #cfd8dc;
+      }
+
+      .login-container {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        padding: 50px 20px 60px;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      .login-box {
+        background: #1565c0;
+        width: 280px;
+        padding: 30px 25px 35px;
+        text-align: center;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(21, 101, 192, 0.4);
+        color: #fff;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: default;
+      }
+
+      .login-box:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(21, 101, 192, 0.6);
+      }
+
+      .login-box::before {
+        content: "";
+        position: absolute;
+        top: 15%;
+        left: -70%;
+        width: 140%;
+        height: 90%;
+        background: linear-gradient(
+          120deg,
+          rgba(76, 195, 247, 0.1) 0%,
+          rgba(129, 212, 250, 0.3) 50%,
+          rgba(41, 182, 246, 0.1) 100%
+        );
+        filter: blur(6px);
+        opacity: 0.7;
+        border-radius: 20px;
+        z-index: 0;
+        animation: shineSweep 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        pointer-events: none;
+      }
+
+      @keyframes shineSweep {
+        0% {
+          left: -70%;
+          opacity: 0.2;
+        }
+        50% {
+          left: 40%;
+          opacity: 1;
+        }
+        100% {
+          left: 130%;
+          opacity: 0.2;
+        }
+      }
+
+      .login-box > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .login-box h2 {
+        font-weight: 600;
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+        letter-spacing: 0.8px;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn {
+        display: block;
+        width: 100%;
+        padding: 12px 0;
+        margin: 12px 0;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 1rem;
+        text-decoration: none;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        transition: background-color 0.3s ease, box-shadow 0.3s ease,
+          transform 0.2s ease;
+        user-select: none;
+      }
+
+      .btn:focus,
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+        outline: none;
+      }
+
+      .btn.login {
+        background: #ffffff;
+        color: #1565c0;
+        border: 2px solid transparent;
+      }
+
+      .btn.login:hover,
+      .btn.login:focus {
+        background: #e3f2fd;
+        border-color: #1565c0;
+      }
+
+      .btn.register {
+        background: #90caf9;
+        color: #0d47a1;
+        border: 2px solid transparent;
+      }
+
+      .btn.register:hover,
+      .btn.register:focus {
+        background: #64b5f6;
+        border-color: #0d47a1;
+        color: #fff;
+      }
+
+      footer {
+        background: #0d47a1;
+        color: white;
+        text-align: center;
+        padding: 18px 20px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+        box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.15);
+        user-select: none;
+      }
+
+      /* Responsive */
+      @media (max-width: 960px) {
+        .login-container {
+          gap: 25px;
+          padding: 40px 15px 50px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .login-container {
+          flex-direction: column;
+          align-items: center;
+          padding: 30px 10px 40px;
+        }
+
+        .login-box {
+          width: 90%;
+          max-width: 320px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="abv logo transparent.png" alt="ABVGIET Logo" class="logo" />
+      <h1>ABVGIET CSE Department</h1>
+      <h3>Login &amp; Registration Portal</h3>
+    </header>
+
+    <main class="login-container" role="main">
+      <section class="login-box" aria-labelledby="student-title">
+        <h2 id="student-title">Student</h2>
+        <a href="student_login.php" class="btn login" role="button">Login</a>
+        <a href="student_register.php" class="btn register" role="button"
+          >Register</a
+        >
+      </section>
+      <section class="login-box" aria-labelledby="parent-title">
+        <h2 id="parent-title">Parent</h2>
+        <a href="parent_login.php" class="btn login" role="button">Login</a>
+        <a href="parent_auth.php" class="btn register" role="button"
+          >Register</a
+        >
+      </section>
+      <section class="login-box" aria-labelledby="faculty-title">
+        <h2 id="faculty-title">Faculty</h2>
+        <a href="faculty_login.html" class="btn login" role="button">Login</a>
+        <a href="faculty_register.html" class="btn register" role="button"
+          >Register</a
+        >
+      </section>
+    </main>
+
+    <footer>&copy; 2025 ABVGIET CSE Dept. All Rights Reserved.</footer>
+  </body>
+</html>

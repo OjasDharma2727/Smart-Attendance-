@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Faculty Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Reset */
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Poppins", "Segoe UI", "Arial", sans-serif;
+        background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #1a237e;
+        padding: 20px;
+      }
+
+      .dashboard {
+        background: linear-gradient(145deg, #ffffff, #e3f2fd);
+        max-width: 1100px;
+        width: 100%;
+        border-radius: 24px;
+        box-shadow: 0 12px 24px rgba(25, 118, 210, 0.15),
+          0 4px 12px rgba(25, 118, 210, 0.1);
+        padding: 48px 48px 40px;
+        text-align: center;
+        border: 1.5px solid #bbdefb;
+        transition: box-shadow 0.3s ease;
+      }
+
+      .dashboard:hover {
+        box-shadow: 0 20px 48px rgba(25, 118, 210, 0.25),
+          0 8px 24px rgba(25, 118, 210, 0.15);
+      }
+
+      .dashboard-header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 32px;
+        flex-wrap: wrap;
+        margin-bottom: 48px;
+      }
+
+      .dashboard-header img {
+        height: 80px;
+        width: auto;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(25, 118, 210, 0.15);
+        transition: transform 0.3s ease;
+      }
+
+      .dashboard-header img:hover {
+        transform: scale(1.05);
+      }
+
+      .dashboard-header h1 {
+        font-size: 2.4rem;
+        font-weight: 700;
+        color: #0d47a1;
+        margin: 0;
+        letter-spacing: 1.2px;
+        text-shadow: 0 2px 6px #bbdefb88;
+        white-space: nowrap;
+      }
+
+      h2 {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 56px;
+        color: #0d47a1;
+        letter-spacing: 1.5px;
+        text-shadow: 0 3px 14px #bbdefbaa;
+      }
+
+      .dashboard-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        justify-items: center;
+        margin-bottom: 32px;
+      }
+
+      .dashboard-links a {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 20px 28px;
+        width: 100%;
+        max-width: 320px;
+        background: linear-gradient(90deg, #e3f2fd 60%, #bbdefb 100%);
+        border-radius: 20px;
+        box-shadow: 0 6px 18px rgba(25, 118, 210, 0.12);
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: #0d47a1;
+        text-decoration: none;
+        border: 2px solid transparent;
+        transition: background-color 0.3s ease, color 0.3s ease,
+          box-shadow 0.3s ease, transform 0.25s ease, border-color 0.3s ease;
+        cursor: pointer;
+        user-select: none;
+        z-index: 1;
+      }
+
+      /* Shining highlight */
+      .dashboard-links a::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -75%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          120deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.4) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        transform: skewX(-25deg);
+        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
+        animation: shine 2.5s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 2;
+        border-radius: 20px;
+      }
+
+      @keyframes shine {
+        0% {
+          left: -75%;
+        }
+        50% {
+          left: 125%;
+        }
+        100% {
+          left: 125%;
+        }
+      }
+
+      .dashboard-links a:hover,
+      .dashboard-links a:focus {
+        background: linear-gradient(90deg, #1565c0 60%, #42a5f5 100%);
+        color: #fff;
+        box-shadow: 0 12px 36px rgba(13, 71, 161, 0.5);
+        transform: translateY(-6px) scale(1.05);
+        border-color: #1976d2;
+        outline: none;
+        z-index: 3;
+      }
+
+      .dashboard-links a::after {
+        content: attr(data-icon);
+        font-size: 1.8rem;
+        flex-shrink: 0;
+        user-select: none;
+        margin-right: 12px;
+      }
+
+      .footer {
+        font-size: 15px;
+        color: #607d8b;
+        letter-spacing: 0.7px;
+        user-select: none;
+        margin-top: 48px;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .dashboard {
+          padding: 36px 32px 32px;
+        }
+        h2 {
+          font-size: 2.2rem;
+          margin-bottom: 40px;
+        }
+        .dashboard-header h1 {
+          font-size: 1.8rem;
+          white-space: normal;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .dashboard-links {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .dashboard-links a {
+          max-width: 100%;
+          font-size: 1.1rem;
+          padding: 18px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard" role="main" aria-label="Faculty Dashboard">
+      <div class="dashboard-header">
+        <img src="abv logo transparent.png" alt="College Logo" />
+        <h1>Electrical Engineering Department</h1>
+        <img
+          src="abv logo transparent.png"
+          alt="College Logo"
+          style="height: 70px; border-radius: 12px"
+        />
+      </div>
+      <h2>Welcome, Faculty!</h2>
+      <nav class="dashboard-links" aria-label="Faculty dashboard navigation">
+        <a href="manage_students.php" data-icon="🎓" role="link" tabindex="0"
+          >Add Students by Semester</a
+        >
+        <a href="mark_attendance.php" data-icon="🗓️" role="link" tabindex="0"
+          >Mark Attendance</a
+        >
+        <a href="view_attendances.php" data-icon="📄" role="link" tabindex="0"
+          >View Attendance</a
+        >
+        <a href="semester_report.php" data-icon="📈" role="link" tabindex="0"
+          >Monthly Attendance Report</a
+        >
+        <a href="mark_mst.php" data-icon="📝" role="link" tabindex="0"
+          >Enter MST Marks</a
+        >
+        <a href="view_mst.php" data-icon="📊" role="link" tabindex="0"
+          >View MST Marks</a
+        >
+        <a href="view_feedback.php" data-icon="📬" role="link" tabindex="0"
+          >View Parent Feedback</a
+        >
+        <a
+          href="faculty_feedbackstudent.php"
+          data-icon="🗣️"
+          role="link"
+          tabindex="0"
+          >View Student Feedback</a
+        >
+        <a href="faculty_requests.php" data-icon="📌" role="link" tabindex="0"
+          >Attendance Change Requests</a
+        >
+        <a href="view_face.php" data-icon="🖼️" role="link" tabindex="0"
+          >View Face Comparison Logs</a
+        >
+        <a href="index.php" data-icon="✅" role="link" tabindex="0"
+          >Mark Attendance by Face Recognition</a
+        >
+        <a href="index.html" data-icon="🔙" role="link" tabindex="0"
+          >Back to Home</a
+        >
+      </nav>
+      <footer class="footer">
+        <p>© 2025 ABVGIET EE Faculty Panel</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Faculty Login</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div
+      class="form-container"
+      style="
+        max-width: 350px;
+        margin: 5vh auto 0 auto;
+        padding: 2rem 2rem 1.5rem 2rem;
+        border-radius: 12px;
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+        background: #fff;
+      "
+    >
+      <div style="text-align: center">
+        <img
+          src="abv logo transparent.png"
+          alt="ABVGIET Logo"
+          style="width: 60px; margin-bottom: 0.5rem"
+        />
+        <div
+          style="
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2d3a4a;
+            margin-bottom: 1.2rem;
+          "
+        >
+          ABVGIET ECE Department
+        </div>
+      </div>
+      <h2 style="text-align: center; margin-bottom: 1.2rem">Faculty Login</h2>
+      <!-- PHP error message block (to be processed by .php, not .html) -->
+      <!--
+      <?php
+      if (isset($_GET['error'])) {
+        echo "<div style='color:#b10000;background:#ffeaea;padding:0.7rem 1rem;border-radius:6px;text-align:center;margin-bottom:1rem;font-size:1rem;'>" . htmlspecialchars($_GET['error']) . "</div>";
+      }
+      ?>
+      -->
+      <form
+        action="faculty_login.php"
+        method="POST"
+        style="display: flex; flex-direction: column; gap: 1rem"
+      >
+        <input
+          type="email"
+          name="email"
+          placeholder="Enter Email"
+          required
+          style="padding: 0.7rem; border-radius: 6px; border: 1px solid #ccc"
+        />
+        <input
+          type="password"
+          name="password"
+          placeholder="Enter Password"
+          required
+          style="padding: 0.7rem; border-radius: 6px; border: 1px solid #ccc"
+        />
+        <button
+          type="submit"
+          style="
+            padding: 0.7rem;
+            border-radius: 6px;
+            background: #2d6cdf;
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+          "
+        >
+          Login
+        </button>
+      </form>
+      <div style="text-align: center; margin-top: 1.2rem">
+        <a
+          href="faculty_register.html"
+          style="color: #2d6cdf; text-decoration: underline; font-size: 0.98rem"
+          >New Faculty? Register</a
+        >
+      </div>
+    </div>
+  </body>
+</html>

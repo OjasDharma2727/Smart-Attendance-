@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ABVGIET ECE Department Login</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: url("background.png") no-repeat center center fixed;
+        background-size: cover;
+        color: #333;
+      }
+      .logo {
+        background: white;
+        padding: 10px;
+        border-radius: 8px;
+      }
+      header,
+      footer {
+        text-align: center;
+        color: white;
+        text-shadow: 1px 1px 3px black;
+      }
+      /* Grid container for login boxes */
+      .login-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        padding: 40px;
+        max-width: 1000px;
+        margin: auto;
+      }
+      .login-box {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        z-index: 1;
+        background: #1565c0;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        color: #fff;
+        padding: 30px 20px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .login-box:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      }
+      .login-box::before {
+        content: "";
+        position: absolute;
+        top: 10%;
+        left: -60%;
+        width: 120%;
+        height: 80%;
+        background: linear-gradient(
+          120deg,
+          rgba(76, 195, 247, 0.08) 0%,
+          rgba(129, 212, 250, 0.22) 50%,
+          rgba(41, 182, 246, 0.08) 100%
+        );
+        filter: blur(4px);
+        opacity: 0.7;
+        border-radius: 16px;
+        z-index: 0;
+        animation: shineSweep 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        pointer-events: none;
+      }
+      @keyframes shineSweep {
+        0% {
+          left: -60%;
+          opacity: 0.2;
+        }
+        20% {
+          opacity: 0.7;
+        }
+        50% {
+          left: 40%;
+          opacity: 1;
+        }
+        80% {
+          opacity: 0.7;
+        }
+        100% {
+          left: 120%;
+          opacity: 0.2;
+        }
+      }
+      .login-box > * {
+        position: relative;
+        z-index: 1;
+        color: #fff;
+      }
+      .btn {
+        display: inline-block;
+        margin: 10px;
+        padding: 12px 24px;
+        border-radius: 8px;
+        background: #fff;
+        color: #1565c0;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      .btn:hover {
+        background: #90caf9;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="abv logo transparent.png" alt="ABVGIET Logo" class="logo" />
+      <h1>ABVGIET ECE Department</h1>
+      <h3>Login & Registration Portal</h3>
+    </header>
+
+    <div class="login-container">
+      <div class="login-box">
+        <h2>Student</h2>
+        <a href="student_login.php" class="btn login">Login</a>
+        <a href="student_register.php" class="btn register">Register</a>
+      </div>
+      <div class="login-box">
+        <h2>Parent</h2>
+        <a href="parent_login.php" class="btn login">Login</a>
+        <a href="parent_auth.php" class="btn register">Register</a>
+      </div>
+      <div class="login-box">
+        <h2>Faculty</h2>
+        <a href="faculty_login.html" class="btn login">Login</a>
+        <a href="faculty_register.html" class="btn register">Register</a>
+      </div>
+    </div>
+
+    <footer>&copy; 2025 ABVGIET ECE Dept. All Rights Reserved.</footer>
+  </body>
+</html>

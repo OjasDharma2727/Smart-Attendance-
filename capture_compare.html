@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Attendance Capture & Compare</title>
+    <style>
+      video,
+      canvas {
+        display: block;
+        margin: 10px auto;
+        width: 90%;
+        max-width: 400px;
+      }
+      #result {
+        text-align: center;
+        margin-top: 10px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h2 style="text-align: center">Capture Image & Compare Attendance</h2>
+
+    <video id="video" autoplay playsinline></video>
+    <br />
+    <form id="dataForm">
+      <label>Subject: <input type="text" name="subject" required /></label
+      ><br /><br />
+      <label>Semester: <input type="number" name="semester" required /></label
+      ><br /><br />
+      <button type="button" onclick="captureAndSend()">
+        Capture & Compare
+      </button>
+    </form>
+
+    <canvas id="canvas" style="display: none"></canvas>
+    <div id="result"></div>
+
+    <script>
+      const video = document.getElementById("video");
+      const canvas = document.getElementById("canvas");
+      const constraints = {
+        video: { facingMode: { exact: "environment" } }, // back camera
+      };
+
+      navigator.mediaDevices
+        .getUserMedia(constraints)
+        .then((stream) => {
+          video.srcObject = stream;
+        })
+        .catch((error) => {
+          console.error("Camera error:", error);
+          document.getElementById("result").innerText = "Camera access failed.";
+        });
+
+      function captureAndSend() {
+        const formData = new FormData(document.getElementById("dataForm"));
+        const ctx = canvas.getContext("2d");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        canvas.toBlob((blob) => {
+          formData.append("image", blob, "class.jpg");
+
+          fetch("compare_attendance.php", {
+            method: "POST",
+            body: formData,
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              document.getElementById(
+                "result"
+              ).innerText = `Marked: ${data.marked}, Detected: ${data.detected}, Difference: ${data.difference}`;
+            })
+            .catch((err) => {
+              console.error(err);
+              document.getElementById("result").innerText =
+                "Error processing image.";
+            });
+        }, "image/jpeg");
+      }
+    </script>
+  </body>
+</html>

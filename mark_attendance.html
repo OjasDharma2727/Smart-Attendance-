@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Mark Attendance</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background-color: #f5f7fa;
+        padding: 40px;
+        text-align: center;
+      }
+
+      h2 {
+        color: #2c3e50;
+        margin-bottom: 30px;
+      }
+
+      form {
+        background: #fff;
+        display: inline-block;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      input,
+      select {
+        padding: 10px;
+        margin: 10px;
+        width: 250px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        margin: 10px;
+        font-weight: bold;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        color: white;
+      }
+
+      .submit-btn {
+        background-color: #2ecc71;
+      }
+
+      .capture-btn {
+        background-color: #3498db;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn:hover {
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Mark Attendance</h2>
+
+    <form action="save_attendance.php" method="POST">
+      <input
+        type="text"
+        name="roll_number"
+        placeholder="Roll Number"
+        required
+      />
+      <input type="text" name="name" placeholder="Student Name" required />
+      <select name="status" required>
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+      </select>
+      <br />
+      <button type="submit" class="btn submit-btn">Submit Attendance</button>
+      <a href="capture_image.php" class="btn capture-btn"
+        >📸 Capture Attendance Photo</a
+      >
+    </form>
+  </body>
+</html>
